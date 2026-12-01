@@ -23,7 +23,7 @@ if [ "$ACTION" == "record" ] && pgrep -x "wf-recorder" > /dev/null; then
 fi
 
 # 2. Get active workspace and border size
-BORDER_SIZE=$(hyprctl getoption general:border_size -j | jq '.int')
+BORDER_SIZE=$(hyprctl getoption general.border_size -j | jq '.int')
 ACTIVE_WS=$(hyprctl activeworkspace -j | jq '.id')
 
 # 3. Get coordinates of visible windows ONLY on the active workspace
