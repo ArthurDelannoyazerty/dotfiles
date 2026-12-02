@@ -150,9 +150,8 @@ generate_palette() {
 }
 
 reload_ui() {
-    pkill -SIGUSR2 waybar >/dev/null 2>&1 || true
-    hyprctl reload >/dev/null 2>&1 || true
-    pkill dunst >/dev/null 2>&1 || true    # <--- Add this line
+    hyprctl eval 'local c = dofile(os.getenv("HOME") .. "/.config/hypr/conf/colors.lua"); hl.config({ general = { ["col.active_border"] = c.primary, ["col.inactive_border"] = c.inactive } })' >/dev/null 2>&1 || hyprctl reload >/dev/null 2>&1 || true
+    pkill dunst >/dev/null 2>&1 || true
 }
 
 rotate_wallpaper() (
