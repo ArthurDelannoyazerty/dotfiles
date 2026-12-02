@@ -170,19 +170,25 @@ fi
 
 # 9. Atuin History (Smart Loading)
 # ------------------------------------------------------------------------------
-if exists atuin; then
-    # 1. Download bash-preexec if missing
-    if [ ! -f "$HOME/.bash-preexec.sh" ]; then
-        if exists curl; then
-            curl -fsSL https://raw.githubusercontent.com/rcaloras/bash-preexec/master/bash-preexec.sh -o "$HOME/.bash-preexec.sh"
+if exists atuin && [ -z "${ATUIN_SESSION:-}" ] && [[ :$SHELLOPTS: =~ :(vi|emacs): ]]; then
+    # Load bash-preexec only if it isn't already loaded
+    if [ -z "${bash_preexec_imported:-}" ] && [ -z "${__bp_imported:-}" ]; then
+        if [ -f "/etc/profiles/per-user/$USER/share/bash/bash-preexec.sh" ]; then
+            source "/etc/profiles/per-user/$USER/share/bash/bash-preexec.sh"
+        elif [ -f "$HOME/.nix-profile/share/bash/bash-preexec.sh" ]; then
+            source "$HOME/.nix-profile/share/bash/bash-preexec.sh"
+        else
+            if [ ! -f "$HOME/.bash-preexec.sh" ] && exists curl; then
+                curl -fsSL https://raw.githubusercontent.com/rcaloras/bash-preexec/master/bash-preexec.sh -o "$HOME/.bash-preexec.sh"
+            fi
+            if [ -f "$HOME/.bash-preexec.sh" ]; then
+                source "$HOME/.bash-preexec.sh"
+            fi
         fi
     fi
 
-    # 2. Source it and Init Atuin
-    if [ -f "$HOME/.bash-preexec.sh" ]; then
-        source "$HOME/.bash-preexec.sh"
-        eval "$(atuin init bash)"
-    fi
+    # Initialize Atuin (Atuin >= 18.18 also bundles bash-preexec if none was loaded)
+    eval "$(atuin init bash)"
 fi
 
 
