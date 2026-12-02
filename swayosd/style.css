@@ -1,7 +1,7 @@
 window {
     padding: 12px 18px;
-    background-color: #151218;
-    border: 1px solid #d6bbfb;
+    background-color: #141218;
+    border: 1px solid #d2bcfd;
     border-radius: 0;
     box-shadow: none;
 }
@@ -24,11 +24,11 @@ label {
 progress {
     min-height: 8px;
     border-radius: 0;
-    background-color: #4a454e;
+    background-color: #49454e;
 }
 
 progress > trough > progress {
-    background-color: #d6bbfb;
+    background-color: #d2bcfd;
     border-radius: 0;
 }
 

@@ -34,7 +34,7 @@ fi
 socat -U - UNIX-CONNECT:"$XDG_RUNTIME_DIR"/hypr/"$HYPRLAND_INSTANCE_SIGNATURE"/.socket2.sock | while read -r line; do
     if [[ $line == activelayout* ]]; then
         # Extract the layout name (Format: activelayout>>keyboard-name,Layout Name)
-        LAYOUT=$(echo "$line" | awk -F',' '{print $2}')
+        LAYOUT="${line#*,}"
         show_notification "$LAYOUT"
     fi
 done
