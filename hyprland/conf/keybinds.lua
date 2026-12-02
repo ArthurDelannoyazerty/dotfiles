@@ -95,6 +95,6 @@ hl.layer_rule({ match = { namespace = "slurp" }, no_anim = true })
 hl.layer_rule({ match = { namespace = "selection" }, no_anim = true })
 
 -- Screenshot / Video
-hl.bind(mainMod .. " + SHIFT + S", hl.dsp.exec_cmd("~/.config/hypr/capture.sh screenshot"))
-hl.bind(mainMod .. " + SHIFT + R", hl.dsp.exec_cmd("~/.config/hypr/capture.sh record"))
+hl.bind(mainMod .. " + SHIFT + S", hl.dsp.exec_cmd("~/.config/hypr/capture.sh screenshot"), { release = true })
+hl.bind(mainMod .. " + SHIFT + R", hl.dsp.exec_cmd("~/.config/hypr/capture.sh record"),     { release = true })
 
