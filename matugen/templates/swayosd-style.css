@@ -1,7 +1,7 @@
 window {
     padding: 12px 18px;
-    background-color: #151218;
-    border: 1px solid #d6bbfb;
+    background-color: {{colors.background.default.hex}};
+    border: 1px solid {{colors.primary.default.hex}};
     border-radius: 0;
     box-shadow: none;
 }
@@ -11,11 +11,11 @@ window {
 }
 
 image {
-    color: #e7e0e8;
+    color: {{colors.on_background.default.hex}};
 }
 
 label {
-    color: #e7e0e8;
+    color: {{colors.on_background.default.hex}};
     font-family: "Iosevka Nerd Font Mono", monospace;
     font-weight: bold;
     font-size: 14px;
@@ -24,14 +24,14 @@ label {
 progress {
     min-height: 8px;
     border-radius: 0;
-    background-color: #4a454e;
+    background-color: {{colors.surface_variant.default.hex}};
 }
 
 progress > trough > progress {
-    background-color: #d6bbfb;
+    background-color: {{colors.primary.default.hex}};
     border-radius: 0;
 }
 
 progress.overdrive > trough > progress {
-    background-color: #f38ba8;
+    background-color: {{colors.error.default.hex}};
 }
