@@ -33,3 +33,14 @@ hl.animation({ leaf = "border",      enabled = true, speed = 10, bezier = "defau
 hl.animation({ leaf = "borderangle", enabled = true, speed = 8,  bezier = "default" })
 hl.animation({ leaf = "fade",        enabled = true, speed = 7,  bezier = "default" })
 hl.animation({ leaf = "workspaces",  enabled = true, speed = 6,  bezier = "default" })
+
+
+local pip_resize_enabled = false
+
+hl.on("window.active", function(w)
+  local is_pip = w ~= nil and (w.title == "Picture-in-Picture" or w.title == "Incrustation vidéo")
+  if is_pip ~= pip_resize_enabled then
+    pip_resize_enabled = is_pip
+    hl.config({ general = { resize_on_border = is_pip } })
+  end
+end)
