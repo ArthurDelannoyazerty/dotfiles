@@ -59,7 +59,7 @@ check_dependencies() {
 start_awww_daemon() {
     local attempt
 
-    if pgrep -x awww-daemon >/dev/null 2>&1; then
+    if awww query >/dev/null 2>&1; then
         return 0
     fi
 

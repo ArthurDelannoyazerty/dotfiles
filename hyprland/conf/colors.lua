@@ -1,5 +1,5 @@
 return {
-  primary = "rgba(82d3e3ee)",
-  accent = "rgba(004e59ee)",
-  inactive = "rgba(3f484aaa)",
+  primary = "rgba(faba73ee)",
+  accent = "rgba(673d00ee)",
+  inactive = "rgba(50453aaa)",
 }
