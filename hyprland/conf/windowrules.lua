@@ -3,8 +3,10 @@ hl.window_rule({
   match = { title = "^(Picture-in-Picture|Incrustation vidéo)$" },
   float = true,
   pin = true,
+  keep_aspect_ratio = true,
   size = { "(monitor_w*0.3)", "(monitor_h*0.3)" },
   move = { "(monitor_w*0.69)", "(monitor_h*0.69)" },
+  suppress_event = "fullscreen maximize fullscreenoutput",
 })
 
 hl.window_rule({

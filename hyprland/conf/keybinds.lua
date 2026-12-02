@@ -60,7 +60,7 @@ hl.bind(mainMod .. " + SHIFT + CTRL + right", hl.dsp.window.resize({ x = 40,  y 
 hl.bind(mainMod .. " + SHIFT + CTRL + up",    hl.dsp.window.resize({ x = 0, y = -40, relative = true }), { repeating = true })
 hl.bind(mainMod .. " + SHIFT + CTRL + down",  hl.dsp.window.resize({ x = 0, y = 40,  relative = true }), { repeating = true })
 
--- PiP management (native Lua, no shell call needed)
+-- PiP management
 hl.bind(mainMod .. " + ALT + P", function()
   local w = hl.get_active_window()
   if w ~= nil and (w.title == "Picture-in-Picture" or w.title == "Incrustation vidéo") then
@@ -69,6 +69,16 @@ hl.bind(mainMod .. " + ALT + P", function()
     hl.dispatch(hl.dsp.focus({ window = "title:^(Picture-in-Picture|Incrustation vidéo)$" }))
   end
 end)
+
+-- Press 'F' to toggle fullscreen ONLY on PiP; pass 'f' through normally everywhere else
+hl.bind("F", function()
+  local w = hl.get_active_window()
+  if w ~= nil and (w.title == "Picture-in-Picture" or w.title == "Incrustation vidéo") then
+    hl.dispatch(hl.dsp.window.fullscreen({ mode = "fullscreen" }))
+  else
+    return { ok = false }
+  end
+end, { auto_consuming = true })
 
 -- PiP corner snapping
 hl.bind(mainMod .. " + CTRL + left",  hl.dsp.window.move({ direction = "l" }))
