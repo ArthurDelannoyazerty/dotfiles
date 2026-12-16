@@ -1,3 +1,7 @@
+> !!! Moved into https://github.com/ArthurDelannoyazerty/nixos-config !!!
+
+---
+
 # Setup dotfiles
 ```bash
 cd ~
